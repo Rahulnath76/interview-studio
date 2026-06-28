@@ -6,21 +6,20 @@ export const Hero = () => {
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs font-medium text-emerald-400">
           <Sparkles className="h-3 w-3 animate-pulse" />
-          Next-Gen Recruitment Intelligence
+          AI Interview Assistant
         </div>
 
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
-          Turn your resume & goals into an{" "}
+          Turn your resume & goals into a{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
-            actionable blueprint
+            targeted prep plan
           </span>
           .
         </h1>
 
         <p className="text-base text-zinc-400 leading-relaxed max-w-lg">
-          Upload your resume, add your target position details, and tell us
-          about your experience. Our specialized analyzer formats custom mock
-          interviews and prep roadmaps instantly.
+          Upload your resume, add your target position details, and share your
+          background. Our AI assistant highlights potential skill gaps, creates custom mock questions, and generates a daily study schedule.
         </p>
       </div>
 
@@ -37,11 +36,10 @@ export const Hero = () => {
             </div>
             <div>
               <h4 className="text-sm font-medium text-zinc-200">
-                Parse & Align
+                Analyze Resume
               </h4>
               <p className="text-xs text-zinc-400 mt-1">
-                Directly analyze your PDF file parameters against the job&apos;s
-                core responsibilities.
+                Compare your resume directly with the target job requirements.
               </p>
             </div>
           </div>
@@ -52,11 +50,10 @@ export const Hero = () => {
             </div>
             <div>
               <h4 className="text-sm font-medium text-zinc-200">
-                Isolate Skill Gaps
+                Identify Skill Gaps
               </h4>
               <p className="text-xs text-zinc-400 mt-1">
-                Determine where your expertise might meet pushback or detailed
-                questioning.
+                Find key areas of focus and potential interview questions.
               </p>
             </div>
           </div>
@@ -67,11 +64,10 @@ export const Hero = () => {
             </div>
             <div>
               <h4 className="text-sm font-medium text-zinc-200">
-                Prepare & Excel
+                Study & Prepare
               </h4>
               <p className="text-xs text-zinc-400 mt-1">
-                Unlock tailored question guides and an adaptive daily study
-                companion.
+                Review custom technical/behavioral question guides and follow a daily study roadmap.
               </p>
             </div>
           </div>
@@ -82,7 +78,7 @@ export const Hero = () => {
       <div className="grid grid-cols-3 gap-4 border-t border-zinc-800/60 pt-6">
         <div>
           <p className="text-2xl font-semibold text-white">96%</p>
-          <p className="text-xs text-zinc-500 mt-0.5">Report Precision</p>
+          <p className="text-xs text-zinc-500 mt-0.5">Match Accuracy</p>
         </div>
         <div>
           <p className="text-2xl font-semibold text-white">100+</p>
@@ -90,7 +86,7 @@ export const Hero = () => {
         </div>
         <div>
           <p className="text-2xl font-semibold text-white">&lt; 1m</p>
-          <p className="text-xs text-zinc-500 mt-0.5">Average Turnaround</p>
+          <p className="text-xs text-zinc-500 mt-0.5">Analysis Time</p>
         </div>
       </div>
     </div>

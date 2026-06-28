@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link"; 
 import { useState } from "react";
 import { Spinner } from "./Spinner";
-
+import { BackgroundGlow } from "../BackgroundGlow";
+import { Sparkles, Mail, Lock } from "lucide-react";
 
 const SignInForm = () => {
   const router = useRouter();
@@ -51,56 +52,67 @@ const SignInForm = () => {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-white flex items-center justify-center px-6">
-      <section className="w-full max-w-sm">
-        <div className="mb-8">
-          <h1 className="text-3xl font-semibold">Sign in</h1>
-          <p className="mt-2 text-sm text-zinc-400">
-            Use your account email and password.
+    <main className="relative min-h-screen bg-[#09090b] text-zinc-100 flex items-center justify-center px-4 overflow-hidden selection:bg-emerald-500/20 selection:text-emerald-300">
+      <BackgroundGlow />
+
+      <section className="relative w-full max-w-md bg-zinc-950/80 border border-zinc-800 p-6 sm:p-8 rounded-2xl shadow-xl backdrop-blur-xl space-y-6">
+        <div className="flex flex-col items-center text-center">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 mb-4 shadow-lg shadow-emerald-500/5">
+            <Sparkles className="h-5 w-5 text-emerald-400" />
+          </div>
+          <h1 className="text-xl font-bold text-white tracking-tight">Welcome Back</h1>
+          <p className="mt-1 text-xs text-zinc-400 max-w-xs">
+            Sign in to Interview Studio to access your dashboard.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
+          <div className="space-y-1.5">
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-zinc-300"
+              className="text-xs font-medium text-zinc-400 block"
             >
-              Email
+              Email Address
             </label>
             <input
               type="email"
               id="email"
+              placeholder="you@domain.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-white"
+              className="w-full rounded-xl border border-zinc-800 bg-zinc-900/30 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none transition focus:border-emerald-500 focus:bg-zinc-900/50"
             />
           </div>
 
-          <div>
+          <div className="space-y-1.5">
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-zinc-300"
+              className="text-xs font-medium text-zinc-400 block"
             >
               Password
             </label>
             <input
               type="password"
               id="password"
+              placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2 text-white outline-none focus:border-white"
+              className="w-full rounded-xl border border-zinc-800 bg-zinc-900/30 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none transition focus:border-emerald-500 focus:bg-zinc-900/50"
             />
           </div>
 
-          {error ? <p className="text-sm text-red-400">{error}</p> : null}
+          {error && (
+            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-lg">
+              {error}
+            </p>
+          )}
 
           <button
             type="submit"
             disabled={loadingProvider !== null}
-            className="w-full cursor-pointer rounded-md bg-white px-4 py-2 font-medium text-zinc-950 disabled:opacity-60"
+            className="w-full flex h-11.5 items-center justify-center gap-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 px-5 text-sm font-semibold text-zinc-950 transition active:scale-[0.99] disabled:opacity-50 cursor-pointer"
           >
             {loadingProvider === "credentials" ? (
               <span className="flex items-center justify-center gap-2">
@@ -108,16 +120,25 @@ const SignInForm = () => {
                 Signing in...
               </span>
             ) : (
-              "Sign in"
+              "Sign In"
             )}
           </button>
         </form>
+
+        <div className="relative flex items-center justify-center py-2">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-zinc-900" />
+          </div>
+          <span className="relative bg-[#09090b] px-3 text-3xs font-semibold font-mono text-zinc-500 uppercase tracking-widest">
+            or continue with
+          </span>
+        </div>
 
         <button
           type="button"
           disabled={loadingProvider !== null}
           onClick={handleGoogleSignIn}
-          className="mt-3 cursor-pointer w-full rounded-md border border-zinc-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+          className="w-full flex h-11 items-center justify-center gap-2 rounded-xl border border-zinc-850 bg-zinc-900/40 hover:bg-zinc-900/80 px-4 py-2 text-xs font-semibold text-white transition-all cursor-pointer"
         >
           {loadingProvider === "google" ? (
             <span className="flex items-center justify-center gap-2">
@@ -125,17 +146,25 @@ const SignInForm = () => {
               Redirecting...
             </span>
           ) : (
-            "Continue with Google"
+            <>
+              <svg className="h-4 w-4 mr-1 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Google
+            </>
           )}
         </button>
 
-        <p className="mt-6 text-center text-sm text-zinc-400">
+        <p className="text-center text-xs text-zinc-400">
           Don&apos;t have an account?{" "}
           <Link
             href={`/sign-up`}
-            className="font-medium text-white hover:underline underline-offset-4"
+            className="font-semibold text-emerald-400 hover:text-emerald-300 hover:underline underline-offset-4"
           >
-            Sign up
+            Create account
           </Link>
         </p>
       </section>

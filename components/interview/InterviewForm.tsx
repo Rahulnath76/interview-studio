@@ -36,7 +36,7 @@ export const InterviewForm = ({
     return (
             <form
                 className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6 sm:p-8 shadow-xl backdrop-blur-xl space-y-6"
-                onSubmit={handleSubmit}
+                onSubmit={(e) => {e.preventDefault(); handleSubmit();}}
               >
                 <div>
                   <h2 className="text-xl font-bold text-white tracking-tight">

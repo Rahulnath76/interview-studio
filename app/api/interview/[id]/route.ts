@@ -25,10 +25,16 @@ export async function GET(
       );
     }
 
+    const session = await getServerSession(authOptions);
+    if (!session) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
     const reportData = await IInterviewReport.findById(id).populate(
       "user",
       "name email"
     );
+    
     if (!reportData) {
       return NextResponse.json(
         {
@@ -40,6 +46,11 @@ export async function GET(
         }
       );
     }
+
+    if (reportData.user._id.toString() !== session.user.id) {
+      return NextResponse.json({ success: false, message: "Unauthorized access" }, { status: 403 });
+    }
+
 
     return NextResponse.json(
       {

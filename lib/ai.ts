@@ -31,9 +31,13 @@ const generateInterViewReport = async ({
       responseJsonSchema: z.toJSONSchema(interviewReportSchema),
     },
   });
-
-  return JSON.parse(response.text ?? "{}");
+  
+  try {
+    return JSON.parse(response.text ?? "{}");
+  } catch (error) {
+    console.error("Gemini response parsing failed. Response text:", response.text);
+    throw new Error("AI engine generated invalid report data format. Please try again.");
+  }
 };
-
 
 export { generateInterViewReport };

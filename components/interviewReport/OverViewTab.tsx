@@ -26,14 +26,14 @@ export const OverviewTab =({
           <div className="flex items-center gap-2 pb-3 border-b border-zinc-900">
             <TrendingUp className="h-4.5 w-4.5 text-emerald-400" />
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-              Executive Align Check
+              Role Fit Alignment
             </h3>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="bg-zinc-900/30 border border-zinc-900 p-4 rounded-xl space-y-2">
               <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                Role Target parameters
+                Target Job Requirements
               </span>
 
               <p className="text-xs text-zinc-300 leading-relaxed max-h-[140px] overflow-y-auto pr-1">
@@ -44,7 +44,7 @@ export const OverviewTab =({
 
             <div className="bg-zinc-900/30 border border-zinc-900 p-4 rounded-xl space-y-2">
               <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
-                Provided Focus Context
+                Your Background Notes
               </span>
 
               <p className="text-xs text-zinc-300 leading-relaxed max-h-[140px] overflow-y-auto pr-1">
@@ -59,12 +59,12 @@ export const OverviewTab =({
           <div className="flex items-center gap-2 pb-3 border-b border-zinc-900">
             <Sparkles className="h-4.5 w-4.5 text-emerald-400" />
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-              Targeted Advice Note
+              Prep Guidelines
             </h3>
           </div>
 
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Our AI models checked your target parameters against
+            Our AI checked your target parameters against
             the skills on your resume. Complete the customized
             preparation plans under the Roadmap section, and
             practice your answers with the STAR structured
@@ -77,7 +77,7 @@ export const OverviewTab =({
         <div className="flex items-center gap-2 pb-3 border-b border-zinc-900">
           <Layers className="h-4.5 w-4.5 text-emerald-400" />
           <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-            Isolate Skill Gaps
+            Key Skill Gaps
           </h3>
         </div>
 
@@ -94,7 +94,7 @@ export const OverviewTab =({
                   </p>
 
                   <span className="text-[9px] font-mono text-zinc-500">
-                    Target Deficit Item
+                    Skill Gap Item
                   </span>
                 </div>
 

@@ -28,11 +28,11 @@ export default function DashboardHeader({
 
           <div>
             <span className="text-sm font-semibold tracking-wide text-white block">
-              Workspace Hub
+              Interview Studio
             </span>
 
             <span className="text-[10px] text-zinc-500 font-mono block">
-              SYSTEM ACTIVE
+              Report Tracker
             </span>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function DashboardHeader({
           <button
             onClick={onRefresh}
             className="p-2 rounded-lg bg-zinc-900/60 border border-zinc-800 text-zinc-400 hover:text-white transition-all"
-            title="Refresh database sync"
+            title="Refresh Reports"
           >
             <RefreshCw
               className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
@@ -62,7 +62,7 @@ export default function DashboardHeader({
             <button
               onClick={() => signOut({ callbackUrl: "/sign-in" })}
               className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-400 hover:text-rose-400 transition-all cursor-pointer"
-              title="Sign out of workspace"
+              title="Sign Out"
             >
               <LogOut className="h-4.5 w-4.5" />
             </button>

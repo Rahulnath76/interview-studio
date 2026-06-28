@@ -55,9 +55,9 @@ export function RoadmapDayCard({
               }`}
             >
               {isDone ? (
-                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-400 mt-0.5" />
+                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-400 mt-0.5 shrink-0" />
               ) : (
-                <div className="h-4.5 w-4.5 mt-0.5 rounded border border-zinc-700" />
+                <div className="h-4.5 w-4.5 mt-0.5 rounded border border-zinc-700 shrink-0" />
               )}
 
               <span

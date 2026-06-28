@@ -12,14 +12,13 @@ export const LoadingState = () => {
         </div>
         <div className="space-y-1.5">
           <p className="text-xs font-mono tracking-widest text-emerald-400 font-bold uppercase">
-            System Console
+            Report Tracker
           </p>
           <p className="text-sm font-semibold text-zinc-300">
-            Synchronizing Interview Intelligence Workspace...
+            Loading Interview Report...
           </p>
           <p className="text-[10px] text-zinc-500 max-w-xs mx-auto">
-            This dynamic dynamic report pulls tailored diagnostics directly from
-            your career assistant cloud.
+            We are retrieving your customized preparation report.
           </p>
         </div>
       </div>

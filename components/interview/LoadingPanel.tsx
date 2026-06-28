@@ -31,18 +31,18 @@ export default function LoadingPanel({
 
         <div className="space-y-2">
           <h3 className="text-lg font-semibold text-white tracking-tight">
-            Synthesizing Studio Environment
+            Analyzing Credentials
           </h3>
 
           <p className="text-xs text-zinc-400 max-w-sm mx-auto">
-            Our intelligence pipeline is analyzing your profile inputs.
+            We are evaluating your resume and comparing it against the job description.
             This takes up to 10 seconds.
           </p>
         </div>
 
         <div className="max-w-md mx-auto text-left bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4 space-y-3 font-mono text-xs">
           <div className="flex items-center justify-between text-emerald-400 pb-1.5 border-b border-zinc-800">
-            <span>SYSTEM CONSOLE</span>
+            <span>PROGRESS LOG</span>
 
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
           </div>
@@ -82,7 +82,7 @@ export default function LoadingPanel({
 
         <div className="space-y-1.5 max-w-xs mx-auto">
           <div className="flex justify-between text-2xs text-zinc-500 font-mono">
-            <span>ANALYSIS IN PROGRESS</span>
+            <span>ANALYZING PROFILE</span>
             <span>{Math.round(progress)}%</span>
           </div>
 
@@ -97,7 +97,7 @@ export default function LoadingPanel({
 
       <div className="border-t border-zinc-900 pt-4 text-center">
         <p className="text-3xs text-zinc-500 font-mono tracking-widest uppercase">
-          Secured through local context analysis
+          Data processed securely
         </p>
       </div>
     </div>

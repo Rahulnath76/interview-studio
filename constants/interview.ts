@@ -6,14 +6,14 @@ import {
 } from "lucide-react";
 
 export const PROCESSING_STEPS = [
-    "Reading and parsing resume PDF structure...",
-    "Extracting key competencies and work history...",
-    "Analyzing job description requirements & must-haves...",
-    "Comparing candidate alignment and calculating match percentage...",
-    "Synthesizing high-yield technical and behavioral questions...",
-    "Constructing tailored 7-day preparation sprints...",
-    "Finalizing reports and generating custom dashboard space..."
-  ];
+  "Reading resume PDF...",
+  "Extracting work history and skills...",
+  "Analyzing job requirements...",
+  "Evaluating candidate match score...",
+  "Generating custom interview questions...",
+  "Creating daily preparation schedule...",
+  "Saving report to your dashboard..."
+];
 
 
 export const JOB_DESCRIPTION_TEMPLATES = [
@@ -67,4 +67,4 @@ export const REPORT_TABS = [
     label: "7-Day Roadmap",
     icon: Calendar,
   },
-] 
+] as const; 

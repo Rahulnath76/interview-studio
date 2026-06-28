@@ -15,7 +15,7 @@ const ResumeUpload = ({ resume, setResume, setError }: ResumeUploadProps) => {
       : `${(resume.size / 1024 / 1024).toFixed(2)} MB`
     : "";
 
-  const handleDragOver = (e: DragEvent) => {
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(true);
   };
@@ -24,11 +24,11 @@ const ResumeUpload = ({ resume, setResume, setError }: ResumeUploadProps) => {
     setIsDragging(false);
   };
 
-  const handleDrop = (e: DragEvent) => {
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
 
-    const files = e.dataTransfer.files;
+    const files = e.dataTransfer?.files;
 
     if (files && files.length > 0 && files[0].type === "application/pdf") {
       setResume(files[0]);
