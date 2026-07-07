@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export const InterviewHeader = () => {
@@ -14,17 +14,22 @@ export const InterviewHeader = () => {
             <span className="text-sm font-semibold tracking-wide text-zinc-100">
               Interview Studio
             </span>
-            <span className="ml-2 text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">
-              v2.1
-            </span>
           </div>
         </div>
-        <button
-          onClick={() => router.push("/dashboard")}
-          className="text-xs font-medium text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
-        >
-          Go to Dashboard <ArrowRight className="h-3 w-3" />
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => router.push("/profile")}
+            className="text-xs font-medium text-zinc-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+          >
+            <Settings className="h-3.5 w-3.5" /> Profile Settings
+          </button>
+          <button
+            onClick={() => router.push("/dashboard")}
+            className="text-xs font-medium text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+          >
+            Go to Dashboard <ArrowRight className="h-3 w-3" />
+          </button>
+        </div>
       </div>
     </header>
   );

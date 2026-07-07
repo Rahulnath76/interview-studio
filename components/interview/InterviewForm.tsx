@@ -17,6 +17,10 @@ interface InterviewFormProps {
     error: string;
     canSubmit: boolean;
     onClear: () => void;
+    hasSavedResume?: boolean;
+    savedResumeFileName?: string | null;
+    useSavedResume?: boolean;
+    setUseSavedResume?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const InterviewForm = ({
@@ -31,7 +35,11 @@ export const InterviewForm = ({
     setSelfDescription,
     handleSubmit,
     setError,
-    onClear
+    onClear,
+    hasSavedResume = false,
+    savedResumeFileName = null,
+    useSavedResume = false,
+    setUseSavedResume
 }: InterviewFormProps) => {
     return (
             <form
@@ -51,6 +59,10 @@ export const InterviewForm = ({
                   resume={resume}
                   setResume={setResume}
                   setError={setError}
+                  hasSavedResume={hasSavedResume}
+                  savedResumeFileName={savedResumeFileName}
+                  useSavedResume={useSavedResume}
+                  setUseSavedResume={setUseSavedResume}
                 />
 
                 <JobDescriptionSection
@@ -65,7 +77,6 @@ export const InterviewForm = ({
 
                 {error && <ErrorAlert error={error} />}
 
-                {/* Action Button wrapper */}
                 <div className="pt-2 flex gap-3">
                   <button
                     onClick={onClear}
@@ -82,13 +93,6 @@ export const InterviewForm = ({
                   >
                     <Sparkles className="h-4 w-4" /> Generate Interview Report
                   </button>
-                </div>
-
-                <div className="pt-2 text-center">
-                  <p className="text-[10px] text-zinc-500 flex items-center justify-center gap-1">
-                    <CalendarDays className="h-3 w-3" /> Creates a dedicated
-                    study companion page.
-                  </p>
                 </div>
               </form>
     );

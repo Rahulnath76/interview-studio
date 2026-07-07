@@ -33,7 +33,7 @@ export const QuestionCard = ({
   const keyIdentifier = `${variant}-${index}`;
 
   return (
-    <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-4 space-y-4 hover:border-zinc-850 transition-all">
+    <div className="rounded-xl border border-zinc-900 bg-zinc-950/20 p-4 space-y-4 hover:border-zinc-800 hover:bg-zinc-900/10 transition-all duration-200">
       <div className="flex gap-3">
         <span
           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded text-2xs font-mono font-bold ${badgeStyles}`}
@@ -92,7 +92,7 @@ export const QuestionCard = ({
             </button>
           </div>
 
-          <p className="text-xs text-zinc-400 leading-relaxed bg-zinc-900/20 p-3 rounded-lg border border-zinc-900">
+          <p className="text-xs text-zinc-350 leading-relaxed bg-zinc-900/20 border border-zinc-900/60 p-3 rounded-lg">
             {question.answer}
           </p>
         </div>

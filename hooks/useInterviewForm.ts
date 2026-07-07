@@ -10,7 +10,33 @@ export function useInterviewForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingStep, setLoadingStep] = useState(0);
   const [error, setError] = useState("");
-  const canSubmit = Boolean(resume && jobDescription.trim() && selfDescription.trim());
+
+  const [hasSavedResume, setHasSavedResume] = useState(false);
+  const [savedResumeFileName, setSavedResumeFileName] = useState<string | null>(null);
+  const [useSavedResume, setUseSavedResume] = useState(false);
+
+  useEffect(() => {
+    async function checkProfile() {
+      try {
+        const res = await fetch("/api/user/profile");
+        const payload = await res.json();
+        if (res.ok && payload.success && payload.data.hasResume) {
+          setHasSavedResume(true);
+          setSavedResumeFileName(payload.data.resumeFileName);
+          setUseSavedResume(true);
+        }
+      } catch (err) {
+        console.error("Failed to check user resume profile:", err);
+      }
+    }
+    checkProfile();
+  }, []);
+
+  const canSubmit = Boolean(
+    (resume || (hasSavedResume && useSavedResume)) &&
+    jobDescription.trim() &&
+    selfDescription.trim()
+  );
 
   useEffect(() => {
     if (!isLoading) {
@@ -27,7 +53,7 @@ export function useInterviewForm() {
   }, [isLoading]);
 
   const handleSubmit = async () => {
-    if (!resume) {
+    if (!resume && !(hasSavedResume && useSavedResume)) {
       setError("Resume is required.");
       return;
     }
@@ -37,7 +63,9 @@ export function useInterviewForm() {
 
     const formData = new FormData();
 
-    formData.append("resume", resume);
+    if (resume) {
+      formData.append("resume", resume);
+    }
     formData.append("jobDescription", jobDescription);
     formData.append("selfDescription", selfDescription);
 
@@ -86,5 +114,9 @@ export function useInterviewForm() {
     loadingStep,
     error,
     canSubmit,
+    hasSavedResume,
+    savedResumeFileName,
+    useSavedResume,
+    setUseSavedResume,
   };
 }

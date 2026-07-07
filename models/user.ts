@@ -6,6 +6,8 @@ export interface IUser extends Document {
   password: string;
   image?: string;
   provider: "credentials" | "google";
+  resumeText?: string;
+  resumeFileName?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -31,6 +33,12 @@ const UserSchema: Schema<IUser> = new Schema(
         type: String,
         enum: ["credentials", "google"],
         required: true
+    },
+    resumeText: {
+        type: String
+    },
+    resumeFileName: {
+        type: String
     }
   },
   { timestamps: true }

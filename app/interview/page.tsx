@@ -21,6 +21,10 @@ export default function InterviewPage() {
     error,
     canSubmit,
     setError,
+    hasSavedResume,
+    savedResumeFileName,
+    useSavedResume,
+    setUseSavedResume,
   } = useInterviewForm();
 
   return (
@@ -47,6 +51,10 @@ export default function InterviewPage() {
                 canSubmit={canSubmit}
                 isLoading={isLoading}
                 setError={setError}
+                hasSavedResume={hasSavedResume}
+                savedResumeFileName={savedResumeFileName}
+                useSavedResume={useSavedResume}
+                setUseSavedResume={setUseSavedResume}
                 onClear={() => {
                   setResume(null);
                   setJobDescription("");

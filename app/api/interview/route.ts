@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { extractText, getDocumentProxy } from "unpdf";
 import { generateInterViewReport } from "@/lib/ai";
 import IInterviewReport from "@/models/interviewReport";
+import User from "@/models/user";
 import { connectDB } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -27,34 +28,45 @@ export async function POST(request: Request) {
     const selfDescription = formData.get("selfDescription") as string;
     const jobDescription = formData.get("jobDescription") as string;
 
+    await connectDB();
+    const userDoc = await User.findById(session.user.id);
+
+    let resumeTextString = "";
+
     if (!file) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Resume is required",
-        },
-        {
-          status: 400,
-        }
-      );
+      if (userDoc && userDoc.resumeText) {
+        resumeTextString = userDoc.resumeText;
+      } else {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Resume is required",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
+    } else {
+      const fileBuffer = await file.arrayBuffer();
+      const pdf = await getDocumentProxy(new Uint8Array(fileBuffer));
+      const { text: resumeText } = await extractText(pdf);
+      resumeTextString = Array.isArray(resumeText)
+        ? resumeText.join("\n")
+        : resumeText;
+
+      if (userDoc && !userDoc.resumeText && resumeTextString) {
+        userDoc.resumeText = resumeTextString;
+        userDoc.resumeFileName = file.name;
+        await userDoc.save();
+      }
     }
-    const fileBuffer = await file.arrayBuffer();
-    const pdf = await getDocumentProxy(new Uint8Array(fileBuffer));
-    const { text: resumeText } = await extractText(pdf);
-    const resumeTextString = Array.isArray(resumeText)
-      ? resumeText.join("\n")
-      : resumeText;
 
     const interviewReportAI = await generateInterViewReport({
       resume: resumeTextString,
       jobDescription,
       selfDescription,
     });
-
-    await connectDB();
-    // console.log(interviewReportAI);
-    // console.log(session);
-    // console.log(session?.user);
 
     const interviewReport = await IInterviewReport.create({
       user: session.user.id,

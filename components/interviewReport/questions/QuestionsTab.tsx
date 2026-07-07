@@ -23,7 +23,7 @@ export const QuestionsTab = ({
           variant={variant}
         />
       ) : (
-        <div className="rounded-2xl border border-zinc-850 bg-zinc-950 p-12 text-center">
+        <div className="rounded-2xl border border-zinc-900 bg-zinc-950/40 backdrop-blur-md p-12 text-center">
           <p className="text-xs text-zinc-400">
             {emptyMessage}
           </p>

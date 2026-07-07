@@ -19,7 +19,7 @@ export function RoadmapDayCard({
   onToggleTask,
 }: Props) {
   return (
-    <div className="rounded-2xl border border-zinc-850 bg-zinc-950 p-5 space-y-4">
+    <div className="rounded-2xl border border-zinc-900 bg-zinc-950/40 backdrop-blur-md p-5 space-y-4 hover:border-zinc-800 transition-colors duration-300">
       <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
         <div className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/10 border border-sky-500/20 text-xs font-mono font-bold text-sky-400">

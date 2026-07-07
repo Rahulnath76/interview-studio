@@ -8,7 +8,7 @@ export function ProgressCard({
   progressPercentage,
 }: Props) {
   return (
-    <div className="rounded-2xl border border-zinc-850 bg-zinc-950 p-6 space-y-5 lg:sticky lg:top-28">
+    <div className="rounded-2xl border border-zinc-900 bg-zinc-950/40 backdrop-blur-md p-6 space-y-5 lg:sticky lg:top-28">
       <div className="flex items-center gap-2 pb-3 border-b border-zinc-900">
         <Clock className="h-4.5 w-4.5 text-sky-400" />
         <h3 className="text-sm font-semibold text-white uppercase tracking-wider">

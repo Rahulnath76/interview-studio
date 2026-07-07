@@ -1,7 +1,8 @@
 "use client";
 
-import { LogOut, RefreshCw, Sparkles } from "lucide-react";
+import { LogOut, RefreshCw, Sparkles, Settings } from "lucide-react";
 import { signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 type DashboardHeaderProps = {
   isLoading: boolean;
@@ -17,6 +18,7 @@ export default function DashboardHeader({
   onRefresh,
   user
 }: DashboardHeaderProps) {
+  const router = useRouter();
 
   return (
     <header className="border-b border-zinc-900 bg-zinc-950/40 backdrop-blur-md sticky top-0 z-45">
@@ -58,6 +60,14 @@ export default function DashboardHeader({
                 {user?.email || "candidate@studio.ai"}
               </p>
             </div>
+
+            <button
+              onClick={() => router.push("/profile")}
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-400 hover:text-white transition-all cursor-pointer"
+              title="Profile Settings"
+            >
+              <Settings className="h-4.5 w-4.5" />
+            </button>
 
             <button
               onClick={() => signOut({ callbackUrl: "/sign-in" })}
